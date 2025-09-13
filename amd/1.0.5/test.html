@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS+ AMD Test</title>
+  <!-- Load the AMD JSPlus library -->
+  <script src="./amd.js"></script>
+</head>
+<body>
+  <h1>Testing AMD Module System</h1>
+  
+  <div id="output"></div>
+
+  <script>
+    define(function(require) {
+      const { host } = require("*");
+
+      // Load a CSS file using HTTP
+      const loadCSS = require(`${host}/test/style.css/<HTTP>/`);
+
+      // Load any JavaScript file using HTTP (local or remote)
+      const loadAny = require(`${host}/test/any.js/<HTTP>/`);
+
+      // Load a JavaScript module inside a remote file via HTTP
+      const loadScript = require(`${host}/test/script.js/<HTTP>/&/test/script.mod`);
+      // Wait until the module is ready and call its exported API
+      loadScript.sync(({ secretMessage }) => console.log(`The secret message is: ${secretMessage}`));
+
+      // Load a remote JavaScript module over HTTP and call its exported `warning` method.
+      // If it fails, retry a few times before falling back.
+      require(host + "/test/remote/never-exists.js/<HTTP>/&/alert.mod")
+        .sync(function (mod) {
+          mod.warning("Hello!");
+        })
+        // .retry()          // Retry once, after 0 milliseconds (default behavior)
+        .retry(3)            // Retry 3 times with 0ms delay between attempts
+        // .retry(5, 2000)   // Retry 5 times, with 2 seconds delay between retries
+        .fall(function () {
+          // Fallback handler is called if all retries fail
+          // In this case, we render an error message to the page
+          var msg = document.createElement("p");
+          msg.innerText = `[${host}/test/remote/never-exists.js/<HTTP>/&/alert.mod]: Failed to load.`;
+          document.getElementById("output").appendChild(msg);
+        });
+
+      // Load a Secure HTTPS JavaScript module (via POST + eval)
+      const loadSecurely = require("http://127.0.0.1:7777/remote/secure-module.js/<HTTPS>/&/securely.mod");
+      loadSecurely
+        .fall(function() {
+          // NOTE: If `fall` returns a value or object, that value will be used 
+          // as the module’s export in case of a network error.
+          return {
+            secretMessage: "Hello from (&/securely.mod) via FALLBACK!"
+          };
+        })
+        .sync(function({ secretMessage }) {
+          var msg = document.createElement("p");
+          msg.innerText = "Secret message: " + secretMessage;
+          document.getElementById("output").appendChild(msg);
+        });
+
+      // Load a secure CSS file over HTTPS
+      require("http://127.0.0.1:7777/remote/secure-module-styles.css/<HTTPS>/")
+        .sync(() => console.log("[secure-module-styles.css]: LOADED!"))
+        .retry() // Retry once (default: after 0 ms)
+        .fall(() => {
+          // Fallback handler if the secure CSS file fails to load
+          var msg = document.createElement("p");
+          msg.innerText = "[secure-module-styles.css]: Secure load failed.";
+          document.getElementById("output").appendChild(msg);
+        });
+
+      // Load a secure JS file over HTTPS (no retry in this example)
+      require("http://127.0.0.1:7777/remote/secure-module-script.js/<HTTPS>/")
+        .sync(() => console.log("[secure-module-script.js]: LOADED!"))
+        .fall(() => {
+          // Fallback handler if the secure JS file fails to load
+          var msg = document.createElement("p");
+          msg.innerText = "[secure-module-script.js]: Secure load failed.";
+          document.getElementById("output").appendChild(msg);
+        });
+
+      // Demonstrate sequential loading of multiple modules
+      const loadCSSByIgnoringItAsAnArgument = (
+        require("http://127.0.0.1:7777/remote/sequential/sixth.css/<HTTPS>/").fall((skip) => skip()) || // Skip once the server is offline.
+        require(`${host}/test/sequential/sixth.css/<HTTP>/`) // No need to skip by fall method, it is surely online when this file is run.
+      );
+      const loadJSByIgnoringItAsAnArgument = require(`${host}/test/sequential/fifth-nothing.js/<HTTP>/`);
+
+      require(`${host}/test/sequential/first.js/<HTTP>/&/sequential-first.mod`).sync([
+        require(`${host}/test/sequential/second.js/<HTTP>/&/sequential-second.mod`),
+        require(`${host}/test/sequential/third.js/<HTTP>/&/sequential-third.mod`),
+        require("http://127.0.0.1:7777/remote/sequential/fourth.js/<HTTPS>/&/sequential-fourth.mod")
+          .fall(() => {
+            // Return fallback export object if this module fails (Network error)
+            return { message: "[SEQUENTIAL]: I'm the FALLBACK of the fourth messenger!" };
+          }),
+        loadJSByIgnoringItAsAnArgument,
+        require(`${host}/test/sequential/fifth.js/<HTTP>/&/sequential-fifth.mod`),
+        loadCSSByIgnoringItAsAnArgument,
+        require("http://127.0.0.1:7777/remote/sequential/sixth.js/<HTTPS>/&/sequential-sixth.mod")
+          .fall(() => {
+            // Return fallback export object if this module fails (Network error)
+            return { message: "[SEQUENTIAL]: I'm the FALLBACK of the sixth messenger!" };
+          }),
+        require(`${host}/test/sequential/seventh.js/<HTTP>/&/sequential-seventh.mod`)
+      ], function(
+        { message: firstMessage },
+        { message: secondMessage },
+        { message: thirdMessage },
+        { message: fourthMessage },
+        { message: fifthMessage },
+        { message: sixthMessage },
+        { message: seventhMessage }
+      ) {
+        // Render all messages as a list in the output area
+        const OutputSequenceElement = document.createElement("ul");
+
+        [firstMessage, secondMessage, thirdMessage, fourthMessage, 
+         fifthMessage, sixthMessage, seventhMessage].forEach(msgText => {
+          const li = document.createElement("li");
+          li.innerText = msgText;
+          OutputSequenceElement.appendChild(li);
+        });
+        
+        document.getElementById("output").appendChild(OutputSequenceElement);
+      });
+    });
+  </script>
+</body>
+</html>

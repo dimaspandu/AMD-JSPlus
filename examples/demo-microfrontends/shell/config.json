@@ -1,0 +1,14 @@
+{
+  "copyDirs": [],
+  "copyFiles": [
+    "src/favicon.ico",
+    "src/amd.min.js",
+    "src/index.css",
+    "src/index.html"
+  ],
+  "entryFile": "src/shell-app.js",
+  "outputDirectory": "dist",
+  "namespace": "&/shell-service",
+  "port": 7979,
+  "host": "http://localhost:7979"
+}

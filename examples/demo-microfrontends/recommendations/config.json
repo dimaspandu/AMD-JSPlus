@@ -1,0 +1,14 @@
+{
+  "copyDirs": [],
+  "copyFiles": [
+    "src/favicon.ico",
+    "src/amd.min.js",
+    "src/index.css",
+    "src/index.html"
+  ],
+  "entryFile": "src/recommendations-app.js",
+  "outputDirectory": "dist",
+  "namespace": "&/recommendations-service",
+  "port": 4003,
+  "host": "http://localhost:4003"
+}

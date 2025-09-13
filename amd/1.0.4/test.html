@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS+ AMD Test</title>
+  <!-- Include the AMD JSPlus library -->
+  <script src="./amd.js"></script>
+</head>
+<body>
+  <h1>Testing AMD Module System</h1>
+  
+  <div id="output"></div>
+
+  <script>
+    // Define a module using AMD style
+    define((require) => {
+      // Load a secure module from our custom Node.js server via POST
+      // The <HTTPS>/&/securely.mod part is used by JSPlus to handle secure network loading
+      const loadSecurely = require(`http://localhost:7777/remote/secure-module.js/<HTTPS>/&/securely.mod`);
+
+      // Use synchronous loader to fetch and execute the module
+      // The callback receives the exported content of the module
+      loadSecurely.sync(function({ secretMessage }) {
+        // Display the secret message returned from the secure module
+        document.getElementById("output").textContent = secretMessage;
+      });
+
+      // Load external CSS file only for its side effects (e.g., applying styles),
+      // without capturing any exported content from the module
+      require(`http://localhost:7777/remote/secure-module-styles.css/<HTTPS>/`);
+
+      // Load external JavaScript file only for its side effects (e.g., global execution),
+      // without importing or using any of its exports
+      require(`http://localhost:7777/remote/secure-module-script.js/<HTTPS>/`);
+    });
+  </script>
+</body>
+</html>

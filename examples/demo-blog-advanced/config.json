@@ -1,0 +1,10 @@
+{
+  "copyDirs": [],
+  "copyFiles": [
+    "src/amd.min.js",
+    "src/index.html"
+  ],
+  "entryFile": "src/app.js",
+  "outputDirectory": "dist",
+  "port": 4503
+}

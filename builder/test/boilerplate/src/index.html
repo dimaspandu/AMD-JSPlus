@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMD-JSPlus Builder Boilerplate Demo</title>
+
+  <script>
+    (function () {
+      /**
+       * Detect if running under Live Server (127.0.0.1:5500).
+       * If true → development/native-module mode.
+       * Otherwise → assume bundled/production mode.
+       */
+      window.isLiveServer =
+        window.location.hostname === "127.0.0.1" &&
+        window.location.port === "5500";
+
+      /**
+       * Global function to load the app bundle.
+       * - Live Server → loads index.native.js (uses importPlus, etc.)
+       * - Production → loads index.js (bundled output)
+       */
+      window.loadAppBundle = function () {
+        var script = document.createElement("script");
+        script.src = window.isLiveServer
+          ? "./index.native.js"
+          : "./index.js";
+        script.type = "module"; // ensure ES modules are supported
+        document.body.appendChild(script);
+      };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      /**
+       * If NOT on Live Server (production mode),
+       * load amd.min.js first (AMD loader).
+       * After it's ready, call loadAppBundle().
+       */
+      if (!window.isLiveServer) {
+        var amdScript = document.createElement("script");
+        amdScript.src = "./amd.min.js";
+
+        amdScript.onload = function () {
+          window.loadAppBundle();
+        };
+
+        document.head.appendChild(amdScript);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <figure id="logo"></figure>
+  <h1>AMD-JSPlus Builder Boilerplate Demo</h1>
+  <p>Open the browser console to see the output of the built code.</p>
+
+  <script>
+    (function () {
+      // In Live Server mode, load immediately
+      if (window.isLiveServer) {
+        window.loadAppBundle();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Global reset */
+* {
+  font-family: 'Ubuntu', sans-serif;
+  line-height: 1.5; /* optional: better readability */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 16px; /* default text size */
+}
+
+h2 {
+  font-size: 1.875rem;
+  margin: 1rem 0;
+}
+
+/* Header */
+header {
+  background: #222;
+  color: #fff;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Layout */
+main {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+section {
+  flex: 1;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  position: relative;
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+  font-size: inherit; /* use 16px from body */
+  font-family: inherit;
+}
+
+/* Bottom bar (hidden by default) */
+.bottom-bar {
+  display: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    padding: 0.5rem 0.5rem 3.65rem;
+  }
+
+  section#cart,
+  section#recommendations {
+    display: none;
+  }
+
+  /* Fullscreen overlay */
+  section.fullscreen {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 52px);
+    background: #fff;
+    z-index: 9999;
+    overflow-y: auto;
+  }
+
+  .close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    background: #ff0034;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(255, 0, 52, 0.5);
+    cursor: pointer;
+  }
+
+  .close-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+  }
+}
+
+/* Bottom bar (mobile only) */
+@media (max-width: 768px) {
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    background: #222;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0;
+    z-index: 10000;
+  }
+
+  .bottom-bar button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+}

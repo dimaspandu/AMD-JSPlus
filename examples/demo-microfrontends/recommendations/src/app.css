@@ -1,0 +1,64 @@
+/* app.css */
+#rec-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.rec-title {
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.rec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rec-item {
+  background-color: #111111;
+  display: inline-block;
+  padding: 0.25rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+/* Color variants by type */
+.rec-item.laptop { background-color: #4caf50; }
+.rec-item.phone { background-color: #2196f3; }
+.rec-item.headphone { background-color: #ff9800; }
+.rec-item.earbud { background-color: #9c27b0; }
+.rec-item.camera { background-color: #f44336; }
+.rec-item.keyboard { background-color: #607d8b; }
+
+.rec-item:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.test-btn {
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #ff8a03;
+  color: white;
+  cursor: pointer;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.test-btn:hover {
+  background: rgb(199, 93, 0);
+  transform: translateY(-1px);
+}

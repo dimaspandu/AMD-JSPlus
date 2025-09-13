@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport"/>
+  <title>Products</title>
+  <link href="./favicon.ico" rel="icon" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="./index.css" rel="stylesheet" type="text/css">
+  <script src="./amd.min.js"></script>
+</head>
+<body>
+  <h2>Products</h2>
+
+  <div class="search-wrapper">
+    <input 
+      type="text" 
+      id="search-input" 
+      placeholder="Search products..."
+    />
+    <span id="search-clear">&times;</span>
+  </div>
+
+  <div id="product-list"></div>
+
+  <div id="load-more-container"></div>
+
+  <div id="snackbar"></div>
+
+  <script src="./products-app.js"></script>
+</body>
+</html>

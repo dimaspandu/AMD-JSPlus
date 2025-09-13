@@ -1,0 +1,14 @@
+{
+  "copyDirs": [],
+  "copyFiles": [
+    "src/favicon.ico",
+    "src/amd.min.js",
+    "src/index.css",
+    "src/index.html"
+  ],
+  "entryFile": "src/products-app.js",
+  "outputDirectory": "dist",
+  "namespace": "&/products-service",
+  "port": 4001,
+  "host": "http://localhost:4001"
+}

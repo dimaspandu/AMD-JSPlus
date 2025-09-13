@@ -1,0 +1,14 @@
+{
+  "copyDirs": [],
+  "copyFiles": [
+    "src/favicon.ico",
+    "src/amd.min.js",
+    "src/index.css",
+    "src/index.html"
+  ],
+  "entryFile": "src/cart-app.js",
+  "outputDirectory": "dist",
+  "namespace": "&/cart-service",
+  "port": 4002,
+  "host": "http://localhost:4002"
+}

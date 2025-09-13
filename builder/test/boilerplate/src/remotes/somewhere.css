@@ -1,0 +1,11 @@
+* {
+  color: green;
+}
+
+body {
+  background-color: #17171c;
+}
+
+figure > svg path {
+  fill: green !important;
+}

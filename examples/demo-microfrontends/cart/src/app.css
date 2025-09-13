@@ -1,0 +1,244 @@
+/* Empty cart */
+.cart-empty {
+  text-align: center;
+  color: #666;
+  padding: 2rem 1rem;
+}
+
+.cart-empty > figure {
+  align-items: center;
+  background-color: rgb(226, 230, 237);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  height: 100px;
+  margin: 0 auto 0.5rem;
+  width: 100px;
+}
+
+.cart-empty img {
+  opacity: 0.6;
+  border-radius: 50%;
+}
+
+/* Cart items list */
+#cart-items {
+  padding: 0;
+  list-style: none;
+}
+
+#cart-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s ease;
+}
+
+#cart-items li:hover {
+  background-color: #f9f9f9;
+}
+
+/* Product info */
+.cart-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cart-info > figure {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 50px;
+  margin: 0;
+  width: 50px;
+}
+
+.cart-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+.cart-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-name {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.cart-price {
+  color: #0066cc;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+#checkout-btn,
+#cart-items .remove-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Checkout button */
+#checkout-btn {
+  background-color: #28a745;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  font-size: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+#checkout-btn:hover {
+  background-color: #218838;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+
+/* Remove button */
+#cart-items .remove-btn {
+  background-color: #dc3545;
+  color: white;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border: none;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+#cart-items .remove-btn:hover {
+  background-color: #c82333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+.cart-info + .remove-btn {
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+/* Cart summary */
+#cart-summary {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin: 1.25rem;
+  max-width: 400px;
+  padding: 2rem;
+  text-align: center;
+  width: 90%;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1.5rem;
+}
+
+.modal-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.4rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 0 0.25rem;
+  transition: all 0.2s ease;
+  width: 50%;
+}
+
+#cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+#cancel-btn:hover { background-color: #5a6268; }
+
+#confirm-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+#confirm-btn:hover { background-color: #218838; }
+
+/* Payment success overlay */
+.payment-success {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 2000;
+  text-align: center;
+  font-weight: bold;
+  color: #28a745;
+  font-size: 1.2rem;
+}
+
+.payment-success svg {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 0.5s forwards;
+  margin-bottom: 1rem;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.test-btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #ff8a03;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.test-btn:hover {
+  background: rgb(199, 93, 0);
+  transform: translateY(-1px);
+}
+

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS+ AMD Test</title>
+  <!-- Include the AMD JSPlus library -->
+  <script src="./amd.js"></script>
+</head>
+<body>
+  <h1>Testing AMD Module System</h1>
+
+  <script>
+    /*********************
+     * Module Definitions *
+     *********************/
+
+    // Configuration module
+    define("&/config", ["exports"], function(exports) {
+      // Lock key for demo purposes
+      exports.lock = "qvZbt*gXLtae5mqb";
+
+      // Determine the host base URL dynamically
+      exports.host = (function() {
+        if (typeof window !== "undefined" && window.location) {
+          const location = window.location;
+          const pageDirPath = location.pathname.replace(/\/[^/]*$/, "/");
+
+          let result = "";
+
+          if (location.protocol === "file:") {
+            result = "file://" + pageDirPath;
+          } else if (location.protocol === "http:" || location.protocol === "https:") {
+            result = location.origin + pageDirPath;
+          } else if (location.origin && location.origin !== "null") {
+            result = location.origin;
+          } else {
+            // Fallback if origin is unavailable
+            result = location.protocol + "//" + location.hostname;
+            if (location.port) {
+              result += ":" + location.port;
+            }
+          }
+
+          // Remove trailing slash if it's not the root (just "http://localhost" or "file:///")
+          if (result.length > 8 && result.endsWith("/")) {
+            result = result.slice(0, -1);
+          }
+
+          return result;
+        }
+
+        return "http://localhost"; // Default fallback
+      })();
+    });
+
+    // Simple hello module
+    define("hello", function() {
+      return function() { return "Hello World"; };
+    });
+
+    // Greeter module depends on "hello"
+    define("greeter", ["hello"], function(hello) {
+      return function(name) {
+        console.log(hello() + ", " + name + "!");
+      };
+    });
+
+    // UI greeter module
+    define("greetui", function(require, exports) {
+      const hello = require("hello")();
+
+      exports.tweakTheMessage = function() {
+        document.querySelector("h1").innerText = hello + "!";
+      };
+    });
+
+    // Style module (first version)
+    define("jss", function() {
+      const style = document.createElement("style");
+      style.innerText = `
+        body {
+          font-style: italic;
+          text-decoration: line-through;
+        }
+      `;
+      document.head.appendChild(style);
+    });
+
+    // Style module (second version, will return existing "jss")
+    define("jss", function() {
+      const style = document.createElement("style");
+      style.innerText = `
+        body {
+          font-style: normal;
+          text-decoration: underline;
+        }
+      `;
+      document.head.appendChild(style);
+    });
+
+    // Remote module simulation
+    define("&/test/remote.js", ["module"], function(module) {
+      module.exports = {
+        called: false,
+        render: (message = "It's supposed to be remote!") => {
+          console.log(message);
+        }
+      };
+    });
+
+    /**************************
+     * Main execution script *
+     **************************/
+
+    define(function(require) {
+      // Load styles
+      require("jss");
+
+      // Call greeter
+      const greeter = require("greeter");
+      greeter("JS+");
+
+      // Work with remote module
+      const remote = require("&/test/remote.js");
+      remote.called = true; // <-- This is where the flag is updated
+      remote.render();
+
+      // Get host from config
+      const { host } = require("&/config");
+
+      // Load remote module dynamically using HTTP path
+      // This points to the same module ID as `remote`.
+      // JS+ AMD caches modules by their module ID, so `called` is true.
+      const attemptRemote = require(`${host}/test/remote.js/<HTTP>/&/test/remote.js`);
+      attemptRemote.sync(({ called, render }) => {
+        render(`This module (&/test/remote.js) has been called: ${called}`);
+      });
+
+      // Even though this URL points to the same file as above, the module ID is different:
+      // &/test/literally-remote.js. JS+ AMD treats this as a separate module instance,
+      // so `called` is still false until it is executed independently.
+      const literallyRemote = require(`${host}/test/remote.js/<HTTP>/&/test/literally-remote.js`);
+      literallyRemote.sync(({ called, render }) => {
+        render(`This module (&/test/literally-remote.js) has been called: ${called}`);
+      });
+
+      // Update UI
+      const { tweakTheMessage } = require("greetui");
+      tweakTheMessage();
+    });
+
+    define(function(require) {
+      const { host } = require("&/config");
+
+      // Load CSS, JS, and other resources sequentially with sync callback
+      const loadCSS = require(`${host}/test/style.css/<HTTP>/`);
+      const loadAny = require(`${host}/test/any.js/<HTTP>/`);
+      const loadScript = require(`${host}/test/script.js/<HTTP>/&/test/script.js`);
+
+      loadCSS.sync([loadAny, loadScript], function({ secretMessage }) {
+        console.log("Secret message from remote:", secretMessage);
+      });
+    });
+
+    define(function(require) {
+      /**
+       * Example of loading a completely external script from another domain.
+       * This uses a full absolute URL and will not be bundled or compiled as a dependency.
+       */
+      require("https://amdmicrofrontends.netlify.app/service.js/<HTTP>/&/service")
+        .sync(({ GET }) => GET());
+    });
+  </script>
+</body>
+</html>
